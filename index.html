@@ -180,29 +180,34 @@ const ACTIVIDADES = {
 
 const COMIDAS = {
   pastas:{ico:"🍝", t:"Pastas", s:"Un clásico que nunca falla", lugares:[
+    {t:"La Parolaccia Trattoria", s:"Trattoria clásica", a:"Av. del Libertador 5836"},
     {t:"La Tratto de Biasatti", s:"Pastas caseras de fábrica propia", a:"Ciudad de la Paz 1917"},
-    {t:"Pasta by Mauro Lacagnina", s:"Pasta fresca, chiquito y cálido", a:"Vidal 2228"},
-    {t:"La Parolaccia Trattoria", s:"Trattoria clásica", a:"Av. del Libertador 5836"}
+    {t:"La Condesa Grill & Pasta", s:"Pastas y grill, en Colegiales", a:"Virrey Arredondo 3505"}
   ]},
   sushi:{ico:"🍣", t:"Sushi", s:"Para ponernos finos", lugares:[
-    {t:"Nobiru", s:"Izakaya japonés en el Barrio Chino", a:"Mendoza 1599"},
-    {t:"Fujisan", s:"Sushi tradicional en el Barrio Chino", a:"Mendoza 1650"},
-    {t:"Haiku Sushi", s:"Cocina japonesa familiar, hace décadas", a:"Roosevelt 1806"}
+    {t:"Páru", s:"Sushi nikkei, con toque peruano", a:"La Pampa 717"},
+    {t:"Sushi Club", s:"Un clásico, en Las Cañitas", a:"Báez 268"},
+    {t:"Fujisan", s:"Sushi tradicional en el Barrio Chino", a:"Mendoza 1650"}
   ]},
   parrilla:{ico:"🥩", t:"Parrilla", s:"Bien argentino", lugares:[
     {t:"Corte Comedor", s:"Carnes maduradas y (dicen) un flan buenísimo", a:"Av. Olazábal 1391"},
     {t:"El Pobre Luis", s:"Parrilla rioplatense con toque uruguayo", a:"Arribeños 2393"},
     {t:"Casa Cuba Parrilla", s:"Cortes premium", a:"Cuba 1877"}
   ]},
+  bodegon:{ico:"🍷", t:"Bodegón", s:"Platos abundantes y ambiente de barrio", lugares:[
+    {t:"Bodegón Núñez", s:"Clásico de barrio, porciones generosas", a:"Arribeños 3198"},
+    {t:"Arias Bodegón", s:"Pastas frescas y cocina casera", a:"11 de Septiembre 4502"},
+    {t:"Restaurante del Centro Naval", s:"Bodegón escondido a metros del río", a:"Av. Cantilo y Arroyo Medrano"}
+  ]},
   pizza:{ico:"🍕", t:"Pizza", s:"Muzza, fugazzeta y charla", lugares:[
     {t:"Burgio", s:"Pizzería histórica del barrio", a:"Av. Cabildo 2477"},
-    {t:"Pizza Paradiso", s:"Pizza a la piedra en el Bajo Belgrano", a:"Sucre 1302"},
-    {t:"El Majo", s:"Pizzería de barrio", a:"Juramento 2781"}
+    {t:"El Cuartito", s:"Leyenda porteña: vale el viaje al centro", a:"Talcahuano 937"},
+    {t:"Pizza Paradiso", s:"Pizza a la piedra en el Bajo Belgrano", a:"Sucre 1302"}
   ]},
   burger:{ico:"🍔", t:"Hamburguesas", s:"Con papas, obvio", lugares:[
-    {t:"What the Burger", s:"Pan y salsas caseras", a:"Ciudad de la Paz 2322"},
-    {t:"Burger Couple", s:"Smash burgers (el nombre ya nos representa)", a:"Zapiola 2115"},
-    {t:"Wunderbar", s:"Hamburguesas con patio", a:"Av. Crámer 2830"}
+    {t:"Frank's Grill", s:"Hamburguesas a la leña", a:"Ciudad de la Paz 415"},
+    {t:"Grasa", s:"Smash burgers de las que hacen fila", a:"11 de Septiembre 3508"},
+    {t:"LT House Núñez", s:"Hamburguesas bien cargadas", a:"3 de Febrero 3845"}
   ]}
 };
 
@@ -370,7 +375,7 @@ const screens = {
     const grid = el("div",{class:"grid"},
       c.lugares.map(l=>card({ico:c.ico,t:l.t,s:l.s,a:l.a,on:st.resto===l.t,onclick:()=>{st.resto=l.t;next();}})),
       card({ico:"🤷‍♀️",t:"Me da igual",s:"Sorprendeme",on:st.resto==="igual",onclick:()=>{st.resto="igual";next();}}));
-    return el("div",{}, el("h2",{text:`${c.t}, entonces. ¿Dónde?`}), el("p",{class:"lead",text:"Tres lugares por Belgrano y alrededores."}), grid);
+    return el("div",{}, el("h2",{text:`${c.t}, entonces. ¿Dónde?`}), el("p",{class:"lead",text:"Tres lugares que me gustan para vos."}), grid);
   },
   ropa(){
     const grid = el("div",{class:"grid"}, ROPA.map(r=>card({...r,on:st.ropa===r.t,onclick:()=>{st.ropa=r.t;next();}})));
